@@ -31,6 +31,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#4a2a12 0%,#1e1008 55%,#0c0604
    repeating-linear-gradient(90deg,#7a0a14 0 14px,#5c0710 14px 22px,#8e1220 22px 34px),
    #5c0710}
 #bg::after{content:'';position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,#3b1d0a,#1d0d04);box-shadow:0 -3px 0 #c58a3a inset}
+#bg.pink{background:radial-gradient(circle at 50% 30%,#fff0f7,#ff8fc8 35%,#c2187a 70%,#3a0624 100%)}
+#makeup,#hairBack{display:none}#stage.diva #makeup,#stage.diva #hairBack{display:block}
+.confetti{position:absolute;top:-8%;font-size:24px;pointer-events:none;z-index:8;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:.2}}
 #bg.gold{background:radial-gradient(circle at 50% 30%,#fff7c0,#ffcc33 30%,#ff7a00 60%,#5a1a00 100%)}
 #stage{position:absolute;inset:0;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite;
   --cx:68.5%;--cy:31%;--rx:17.8%;--ry:21%;--ox:70%;--oy:50%}
@@ -113,9 +117,24 @@ button.big:active{transform:translateY(4px);box-shadow:0 2px 0 #a33c00}
     <div id="bg"></div>
     <div id="stage">
       <div class="layer" id="base"><img src="foto.webp" alt="El Trompetero" draggable="false"></div>
+      <svg class="layer" id="hairBack" viewBox="0 0 100 100" preserveAspectRatio="none" style="pointer-events:none"><defs><linearGradient id="HG" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#4a2e1a"/><stop offset=".6" stop-color="#36200f"/><stop offset="1" stop-color="#5a3820"/></linearGradient></defs><path d="M65 12.2 C72.5 9 81 12.5 83 23 C85.5 35 87.5 48 92 61 C89.5 64 86 62.5 84 65.5 C81.5 61.5 79 63.5 76.8 61 C78.2 54 77.4 47 76.4 42 C75.8 37 75.4 32 74.4 27 C73 21 70 16 65 12.2 Z" fill="url(#HG)"/>
+<g fill="none" stroke="#6b4428" stroke-width=".35" opacity=".7" stroke-linecap="round"><path d="M70 12 C77 15 80.5 26 82 38 C83.5 48 86 55 89 60"/><path d="M68 14 C74 20 77 31 78.5 42 C79.5 51 80 57 80.5 62"/><path d="M74 12 C80 17 83.5 30 85.5 44"/></g></svg>
       <svg class="splats layer" id="bodySplats" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
       <div class="layer" id="head">
         <img src="foto.webp" alt="" draggable="false">
+        <svg class="layer" id="makeup" viewBox="0 0 100 100" preserveAspectRatio="none" style="pointer-events:none">
+          <defs><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".35"/></filter><filter id="soft2"><feGaussianBlur stdDeviation=".08"/></filter><linearGradient id="HG2" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#4a2e1a"/><stop offset=".6" stop-color="#36200f"/><stop offset="1" stop-color="#5a3820"/></linearGradient></defs>
+          <path d="M65 12.2 C72.5 9 81 12.5 83 23 C85.5 35 87.5 48 92 61 C89.5 64 86 62.5 84 65.5 C81.5 61.5 79 63.5 76.8 61 C78.2 54 77.4 47 76.4 42 C75.8 37 75.4 32 74.4 27 C73 21 70 16 65 12.2 Z" fill="url(#HG2)"/>
+<g fill="none" stroke="#6b4428" stroke-width=".35" opacity=".7" stroke-linecap="round"><path d="M70 12 C77 15 80.5 26 82 38 C83.5 48 86 55 89 60"/><path d="M68 14 C74 20 77 31 78.5 42 C79.5 51 80 57 80.5 62"/><path d="M74 12 C80 17 83.5 30 85.5 44"/></g>
+          <ellipse cx="61.2" cy="27.1" rx="1.9" ry=".8" fill="#b04fd0" opacity=".7" filter="url(#soft)"/>
+          <ellipse cx="63.8" cy="33.8" rx="2.1" ry="1.3" fill="#ff4f8a" opacity=".45" filter="url(#soft)"/>
+          <path d="M59.8 28.15 Q61.2 27.55 62.7 27.85" stroke="#120a10" stroke-width=".28" fill="none" stroke-linecap="round"/>
+          <g stroke="#120a10" stroke-width=".16" stroke-linecap="round"><path d="M60.1 28 l-.5 -.6"/><path d="M60.7 27.8 l-.35 -.7"/><path d="M61.3 27.7 l-.15 -.75"/><path d="M61.9 27.7 l.05 -.7"/><path d="M62.5 27.8 l.25 -.6"/></g>
+          <g filter="url(#soft2)" transform="translate(59.3 38.9) scale(1.4) translate(-59.3 -38.9)"><path d="M58.1 38.3 Q59 37.75 59.6 38.15 Q60.2 37.85 60.7 38.5 Q59.4 38.95 58.1 38.65 Z" fill="#d4145a" opacity=".9"/>
+          <path d="M58.1 38.85 Q59.4 38.65 60.6 38.75 Q59.9 40.05 58.4 39.65 Z" fill="#e0186a" opacity=".9"/>
+          <ellipse cx="59.2" cy="39.2" rx=".45" ry=".15" fill="#fff" opacity=".5"/></g>
+          <g transform="translate(67.5 16.5) rotate(-15)"><path d="M0 0 L-3.2 -1.8 L-3.2 1.8 Z M0 0 L3.2 -1.8 L3.2 1.8 Z" fill="#ff3d9a" stroke="#b0105e" stroke-width=".2"/><circle r=".9" fill="#ff8cc6" stroke="#b0105e" stroke-width=".2"/></g>
+        </svg>
         <svg class="splats layer" id="headSplats" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
       </div>
     </div>
@@ -170,7 +189,7 @@ button.big:active{transform:translateY(4px);box-shadow:0 2px 0 #a33c00}
 
   <div id="start" class="screen">
     <h1>EL TROMPETERO 🎺</h1>
-    <p>🎺 Escucha y repite la melodía<br>🍅 Si fallas, tomatazo (3 vidas)<br>⚡ Pasa la ronda 10 y te transformas</p>
+    <p>🎺 Escucha y repite la melodía<br>🍅 Si fallas, tomatazo (3 vidas)<br>⚡ Pasa la ronda 8 y te transformas</p>
     <button class="big" id="playBtn">¡TOCAR!</button>
     <button id="musicBtn" aria-label="Música">🔇 Música</button>
     <div class="sig">Teclado: 1 2 3 · desarrollado por Aníbal Muñoz</div>
@@ -198,6 +217,9 @@ const FORMS={
   normal:{src:'foto.webp',vars:{cx:'68.5%',cy:'31%',rx:'17.8%',ry:'21%',ox:'70%',oy:'50%'},bell:[5,36],
     face:[[[70,36,6.5]],[[65,20,6],[62,29,4.2]],[[58,36,4.5],[72,15,5],[75,44,4]]],
     body:[[8,38,6],[30,44,6],[40,56,5],[62,66,8],[82,62,6.5],[50,86,7],[25,72,6],[66,52,5],[86,88,6],[20,52,5]]},
+  diva:{src:'foto_heroe.webp',vars:{cx:'64%',cy:'28.8%',rx:'13.6%',ry:'17%',ox:'63.5%',oy:'49%'},bell:[7,37],
+    face:[[[63,30,5]],[[61,20.5,5],[64.5,36,3.6]],[[54.7,34,3.8],[67,15.6,4.5],[63.5,43,3.8]]],
+    body:[[6,37,5],[32,41.5,5.5],[36.6,50,4.5],[54,58.6,6.5],[73,61,6],[41.5,63.5,5.5],[58.6,83,6.5],[85,39,5.5],[88,73,6],[24,58.6,5]]},
   heroe:{src:'foto_heroe.webp',vars:{cx:'64%',cy:'28.8%',rx:'13.6%',ry:'17%',ox:'63.5%',oy:'49%'},bell:[7,37],
     face:[[[61,34,5.5]],[[61,20.5,5],[57,27,3.6]],[[54.7,34,3.8],[67,15.6,4.5],[63.5,41,3.8]]],
     body:[[6,37,5],[32,41.5,5.5],[36.6,50,4.5],[54,58.6,6.5],[73,61,6],[41.5,63.5,5.5],[58.6,83,6.5],[85,39,5.5],[88,73,6],[24,58.6,5]]}
@@ -206,7 +228,7 @@ function applyForm(f){
   form=f;const F=FORMS[f];
   document.querySelectorAll('#stage img').forEach(i=>i.src=F.src);
   for(const k in F.vars)stage.style.setProperty('--'+k,F.vars[k]);
-  $('bg').classList.toggle('gold',f==='heroe');
+  $('bg').classList.toggle('gold',f==='heroe');$('bg').classList.toggle('pink',f==='diva');stage.classList.toggle('diva',f==='diva');
 }
 
 /* ---------- Audio ---------- */
@@ -381,17 +403,20 @@ function nextRound(){
   seq.push(1+Math.floor(Math.random()*3));
   playSeq();
 }
-async function transform(){
+function confetti(){for(let i=0;i<26;i++){const c=document.createElement('div');c.className='confetti';c.textContent=['🎉','🎊','✨','🎺','⭐'][i%5];c.style.left=(Math.random()*95)+'%';c.style.animationDelay=(Math.random()*.8)+'s';$('stageWrap').appendChild(c);setTimeout(()=>c.remove(),3200)}}
+function celebrateTune(){const m=[[523,.12],[523,.12],[523,.12],[659,.36],[0,.12],[587,.12],[659,.12],[784,.5],[0,.1],[659,.12],[784,.12],[1046,.7]];let t=0;m.forEach(([f,d])=>{if(f)setTimeout(()=>trumpet(f,d*.95,.17),t*1000);t+=d})}
+async function celebrate(){setMsg('🎉 ¡FELICITACIONES! 🎉','gold');celebrateTune();confetti();for(let i=0;i<6;i++){setTimeout(()=>{retrigger(stage,'blow');emitNote()},i*350)}await wait(2600)}
+async function transform(to='heroe',arrive='¡EL TROMPETERO HA LLEGADO!'){
   setMsg('⚡ ¡TRANSFORMACIÓN! ⚡','gold');
   powerUp();
   retrigger(stage,'spin');
   await wait(800);
   $('goldflash').style.opacity=1;
   $('headSplats').innerHTML='';$('bodySplats').innerHTML='';
-  applyForm('heroe');
+  applyForm(to);
   await wait(250);$('goldflash').style.opacity=0;
   await wait(600);
-  fanfare();setMsg('¡EL TROMPETERO HA LLEGADO!','gold');
+  fanfare();setMsg(arrive,'gold');
   await wait(1400);
 }
 function press(p){
@@ -403,8 +428,9 @@ function press(p){
       state='wait';lock(true);setMsg(['¡Bravo!','¡Olé!','¡Maestro!','¡Tan tan!'][round%4],'you');
       if(round>best){best=round;$('best').textContent=best;try{localStorage.setItem('trompetero_mem_best',best)}catch(e){}}
       setTimeout(async()=>{
-        if(round===10&&form==='normal')await transform();
-        else if(round%5===0){fanfare();await wait(600)}
+        if(round===4)await celebrate();
+        else if(round===8&&form==='normal')await transform('heroe');
+        else if(round===12&&form==='heroe')await transform('diva','💋 ¡LA SÚPER TROMPETERA! 💋');
         nextRound();
       },600);
     }
@@ -437,8 +463,8 @@ async function gameOver(){
   $('finalScore').textContent=score+(score===1?' ronda':' rondas');
   $('overTitle').textContent=score>=best&&score>0?'¡RÉCORD… Y LLENO DE TOMATE!':'¡LLENO DE TOMATE!';
   $('quip').textContent=score<3?'Ni el "tan tan" te salió. Puñetaman se lo pasó en grande 🍅':
-    score<6?'Algo de oído hay… pero Puñetaman ganó esta vez.':
-    score<10?'¡Buen concierto! Casi llegas a la transformación.':
+    score<4?'Algo de oído hay… pero Puñetaman ganó esta vez.':
+    score<8?'¡Buen concierto! Casi llegas a la transformación.':
     'El Trompetero cayó con honor. Puñetaman sigue celoso 🎺';
   $('over').classList.remove('hidden');
 }
