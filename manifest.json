@@ -1,0 +1,16 @@
+{
+  "name": "El Trompetero",
+  "short_name": "Trompetero",
+  "description": "Juego de memoria con trompeta, tomatazos de Puñetaman y transformación en El Trompetero.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#120a06",
+  "theme_color": "#1e1008",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
