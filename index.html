@@ -426,7 +426,7 @@ function press(p){
       state='wait';lock(true);setMsg(['¡Bravo!','¡Olé!','¡Maestro!','¡Tan tan!'][round%4],'you');
       if(round>best){best=round;$('best').textContent=best;try{localStorage.setItem('trompetero_mem_best',best)}catch(e){}}
       setTimeout(async()=>{
-        if(round===4)await celebrate();
+        if(round===5)await celebrate();
         else if(round===8&&form==='normal')await transform('heroe');
         else if(round===12&&form==='heroe')await transform('diva','💋 ¡LA SÚPER TROMPETERA! 💋');
         nextRound();
@@ -461,7 +461,7 @@ async function gameOver(){
   $('finalScore').textContent=score+(score===1?' ronda':' rondas');
   $('overTitle').textContent=score>=best&&score>0?'¡RÉCORD… Y LLENO DE TOMATE!':'¡LLENO DE TOMATE!';
   $('quip').textContent=score<3?'Ni el "tan tan" te salió. Puñetaman se lo pasó en grande 🍅':
-    score<4?'Algo de oído hay… pero Puñetaman ganó esta vez.':
+    score<5?'Algo de oído hay… pero Puñetaman ganó esta vez.':
     score<8?'¡Buen concierto! Casi llegas a la transformación.':
     'El Trompetero cayó con honor. Puñetaman sigue celoso 🎺';
   $('over').classList.remove('hidden');
