@@ -1,5 +1,5 @@
-const CACHE='el-trompetero-v3';
-const ASSETS=['./','index.html','manifest.json','foto.webp','foto_heroe.webp','puneta_sprite.webp','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
+const CACHE='el-trompetero-v4';
+const ASSETS=['./','index.html','manifest.json','foto.webp','foto_heroe.webp','puneta_sprite.webp','pelo.webp','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
